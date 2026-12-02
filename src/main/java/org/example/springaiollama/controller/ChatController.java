@@ -14,13 +14,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping
 public class ChatController {
 
-//    private ChatClient chatClient;
+
 
     private ChatService chatService;
-//    public ChatController(ChatClient.Builder builder) {
-//        this.chatClient = builder.build();
-//
-//    }
+
 
 
     public ChatController(ChatService chatService) {
@@ -31,10 +28,9 @@ public class ChatController {
     public ResponseEntity<String> chat(
             @RequestParam(value = "q",required = true) String message){
 
-//        String ResponseContent=this.chatClient.prompt(message).call().content();
 
 
-        return ResponseEntity.ok(chatService.chat(message));
+        return ResponseEntity.ok(chatService.chatTemplate(message));
     }
 
 

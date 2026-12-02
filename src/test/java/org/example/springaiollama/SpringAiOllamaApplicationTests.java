@@ -12,15 +12,6 @@ class SpringAiOllamaApplicationTests {
     void contextLoads() {
     }
 
-    @Autowired
-    private ChatService chatService;
-    @Test
-    void testTemplateRender()
-    {
-        System.out.println("Template Renderer");
 
-        String output=this.chatService.chatTemplate();
-        System.out.println(output);
-    }
 
 }

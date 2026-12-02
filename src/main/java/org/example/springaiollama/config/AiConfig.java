@@ -2,10 +2,15 @@ package org.example.springaiollama.config;
 
 
 
+import org.example.springaiollama.advisors.TokenPrintAdvisor;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.SafeGuardAdvisor;
+import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.ollama.api.OllamaChatOptions;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
+import java.util.List;
 
 @Configuration
 public class AiConfig {
@@ -14,30 +19,16 @@ public class AiConfig {
     public ChatClient chatClient(ChatClient.Builder builder) {
 
         return builder
+                .defaultAdvisors(new TokenPrintAdvisor(), new SimpleLoggerAdvisor(), new SafeGuardAdvisor(List.of("games")))
                 .defaultSystem(
                         "You are a helpful coding assistant. You are an expert in coding."
                 )
                 .defaultOptions(
                         OllamaChatOptions.builder()
                                 .temperature(0.3)
-                                .maxTokens(200)
                 )
                 .build();
     }
-
-
-
-//
-//    @Bean(name = "openAiChatClient")
-//    public ChatClient openAiChatModel(OpenAiChatModel chatModel) {
-//       return ChatClient.builder(chatModel).build();
-//    }
-//
-//    @Bean(name = "ollamaChatClient")
-//    public ChatClient ollamaChatModel(OllamaChatModel chatModel) {
-//        return ChatClient.builder(chatModel).build();
-//    }
-//
 
 
 }
